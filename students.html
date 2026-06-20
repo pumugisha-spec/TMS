@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Students - Student Management System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dashboard-layout">
+  
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-icon">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="8" fill="white" fill-opacity="0.2"/>
+          <path d="M20 8L12 16H28L20 8Z" fill="white"/>
+          <rect x="12" y="16" width="16" height="3" rx="1.5" fill="white" fill-opacity="0.9"/>
+          <rect x="12" y="21" width="16" height="2.5" rx="1.25" fill="white" fill-opacity="0.8"/>
+          <rect x="12" y="25.5" width="16" height="2.5" rx="1.25" fill="white" fill-opacity="0.7"/>
+          <rect x="16" y="30" width="8" height="2.5" rx="1.25" fill="white"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="logo-text">Student Management</div>
+        <div class="logo-sub">System</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10L9 16L17 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Dashboard</a>
+      <a href="students.html" class="active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 8H14M6 11H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="6" y="14" width="8" height="2.5" rx="1.25" stroke="currentColor" stroke-width="1.5"/></svg> Students</a>
+      <a href="add-student.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="4" y="2" width="12" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10H13M10 7V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Add Student</a>
+      <a href="classes.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 8H18M6 4V2M14 4V2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Classes</a>
+      <a href="attendance.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6V10L12.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Attendance</a>
+      <a href="reports.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 7H13M7 10H13M7 13H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Reports</a>
+      <a href="settings.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6V4.5M10 14V16M6 10H4.5M14 10H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="7.5" y="7.5" width="5" height="5" rx="2.5" stroke="currentColor" stroke-width="1.5"/></svg> Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <div class="user-name">Admin User</div>
+          <div class="user-role">Administrator</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7.5 15H3.75C3.33579 15 3 14.6642 3 14.25V3.75C3 3.33579 3.33579 3 3.75 3H7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11.25 12.75L15 9L11.25 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 9H7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" onclick="toggleSidebar()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1>Student Management</h1>
+          <p>Manage all students and their information</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="add-student.html" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3V15M3 9H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Add Student
+        </a>
+      </div>
+    </header>
+
+    <div class="page-content">
+      
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="text" id="searchStudent" placeholder="Search students by name, email..." oninput="searchStudents()">
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <select id="filterDept" onchange="searchStudents()" style="padding:0.625rem 1rem;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.9rem;background:var(--surface);">
+            <option value="">All Classes</option>
+            <option value="10-A">10-A</option>
+            <option value="10-B">10-B</option>
+            <option value="11-A">11-A</option>
+            <option value="11-B">11-B</option>
+            <option value="9-A">9-A</option>
+            <option value="9-B">9-B</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="studentListContainer">
+        <div class="card">
+          <div class="card-body no-padding">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Class</th>
+                  <th>Roll Number</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 3H21V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 18H16M11 21H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>No Students Found</h3>
+        <p>Get started by adding your first student</p>
+        <a href="add-student.html" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3V15M3 9H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Add Student
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+function renderStudents(students) {
+  const tbody = document.getElementById('studentTableBody');
+  const emptyState = document.getElementById('emptyState');
+  const container = document.getElementById('studentListContainer');
+  
+  if (!students || students.length === 0) {
+    container.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+  
+  container.style.display = 'block';
+  emptyState.style.display = 'none';
+  
+  tbody.innerHTML = students.map(s => `
+    <tr>
+      <td><strong>#${s.id.toString().padStart(3, '0')}</strong></td>
+      <td>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg, #2563eb, #7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.8rem;flex-shrink:0;">
+            ${s.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
+          </div>
+          <strong>${s.name}</strong>
+        </div>
+      </td>
+      <td>${s.email}</td>
+      <td><span class="badge badge-primary">${s.studentClass}</span></td>
+      <td>${s.rollNumber}</td>
+      <td>
+        <div class="action-btns">
+          <button class="btn-icon" onclick="viewStudent(${s.id})" title="View">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8C1 8 3 3 8 3C13 3 15 8 15 8C15 8 13 13 8 13C3 13 1 8 1 8Z" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button class="btn-icon" onclick="editStudent(${s.id})" title="Edit">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.3333 2.66668L13.3333 4.66668L5.33333 12.6667H3.33333V10.6667L11.3333 2.66668Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn-icon danger" onclick="deleteStudent(${s.id})" title="Delete">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M5 3V2C5 1.72386 5.22386 1.5 5.5 1.5H10.5C10.7761 1.5 11 1.72386 11 2V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.5 7V11M9.5 7V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function searchStudents() {
+  const search = document.getElementById('searchStudent').value.toLowerCase();
+  const studentClass = document.getElementById('filterDept').value;
+  let students = getStudents();
+  
+  if (search) {
+    students = students.filter(s => 
+      s.name.toLowerCase().includes(search) || 
+      s.email.toLowerCase().includes(search)
+    );
+  }
+  
+  if (studentClass) {
+    students = students.filter(s => s.studentClass === studentClass);
+  }
+  
+  renderStudents(students);
+}
+
+function viewStudent(id) {
+  const s = getStudents().find(x => x.id === id);
+  if (!s) return;
+  alert(`Student Profile:\n\nID: #${id.toString().padStart(3,'0')}\nName: ${s.name}\nEmail: ${s.email}\nPhone: ${s.phone}\nClass: ${s.studentClass}\nRoll No: ${s.rollNumber}\nGuardian: ${s.guardian}`);
+}
+
+function editStudent(id) {
+  window.location.href = `add-student.html?edit=${id}`;
+}
+
+function deleteStudent(id) {
+  if (!confirm('Are you sure you want to delete this student? This action cannot be undone.')) return;
+  deleteStudentFromDB(id);
+  showMessage('Student deleted successfully');
+  searchStudents();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!isLoggedIn()) { window.location.href = 'index.html'; return; }
+  searchStudents();
+});
+</script>
+</body>
+</html>

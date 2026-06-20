@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings - Teacher Management System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-icon">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="8" fill="white" fill-opacity="0.2"/>
+          <path d="M20 8L12 16H28L20 8Z" fill="white"/>
+          <rect x="12" y="16" width="16" height="3" rx="1.5" fill="white" fill-opacity="0.9"/>
+          <rect x="12" y="21" width="16" height="2.5" rx="1.25" fill="white" fill-opacity="0.8"/>
+          <rect x="12" y="25.5" width="16" height="2.5" rx="1.25" fill="white" fill-opacity="0.7"/>
+          <rect x="16" y="30" width="8" height="2.5" rx="1.25" fill="white"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="logo-text">Teacher Management</div>
+        <div class="logo-sub">System</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10L9 16L17 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Dashboard</a>
+      <a href="teachers.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 8H14M6 11H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="6" y="14" width="8" height="2.5" rx="1.25" stroke="currentColor" stroke-width="1.5"/></svg> Teachers</a>
+      <a href="add-teacher.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="4" y="2" width="12" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10H13M10 7V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Add Teacher</a>
+      <a href="classes.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 8H18M6 4V2M14 4V2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Classes</a>
+      <a href="attendance.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6V10L12.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Attendance</a>
+      <a href="reports.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 7H13M7 10H13M7 13H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Reports</a>
+      <a href="settings.html" class="active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6V4.5M10 14V16M6 10H4.5M14 10H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="7.5" y="7.5" width="5" height="5" rx="2.5" stroke="currentColor" stroke-width="1.5"/></svg> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <div class="user-name">Admin User</div>
+          <div class="user-role">Administrator</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7.5 15H3.75C3.33579 15 3 14.6642 3 14.25V3.75C3 3.33579 3.33579 3 3.75 3H7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11.25 12.75L15 9L11.25 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 9H7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" onclick="toggleSidebar()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1>System Settings</h1>
+          <p>Manage users, roles and system configuration</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      
+      <!-- User Management Section -->
+      <div class="form-card" style="margin-bottom:1.5rem;">
+        <div class="form-card-header">
+          <h2>User Management</h2>
+        </div>
+        <div class="form-card-body">
+          <div class="toolbar" style="margin-bottom:1rem;">
+            <div class="search-box">
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <input type="text" id="searchUser" placeholder="Search users..." oninput="renderUsers()">
+            </div>
+            <button class="btn btn-primary" onclick="showCreateUserForm()">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3V15M3 9H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Create New User
+            </button>
+          </div>
+
+          <!-- Create User Form (Hidden) -->
+          <div id="createUserForm" class="form-card" style="max-width:600px;margin-bottom:1.5rem;display:none;border:2px solid var(--primary);">
+            <div class="form-card-header">
+              <h3>Create New User</h3>
+            </div>
+            <div class="form-card-body">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Full Name <span style="color:#ef4444;">*</span></label>
+                  <input type="text" id="newUserName" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                  <label>Email <span style="color:#ef4444;">*</span></label>
+                  <input type="email" id="newUserEmail" placeholder="user@school.edu">
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Username <span style="color:#ef4444;">*</span></label>
+                  <input type="text" id="newUserUsername" placeholder="johndoe">
+                </div>
+                <div class="form-group">
+                  <label>Password <span style="color:#ef4444;">*</span></label>
+                  <input type="text" id="newUserPassword" placeholder="Min. 6 characters">
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Role <span style="color:#ef4444;">*</span></label>
+                  <select id="newUserRole">
+                    <option value="teacher">Teacher</option>
+                    <option value="admin">Administrator</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Department</label>
+                  <select id="newUserDept">
+                    <option value="">Select department</option>
+                    <option value="ICT">ICT</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="English">English</option>
+                    <option value="Social Studies">Social Studies</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Physical Education">Physical Education</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row-1">
+                <div class="form-group">
+                  <label>Phone</label>
+                  <input type="tel" id="newUserPhone" placeholder="+1 234 567 8900">
+                </div>
+              </div>
+            </div>
+            <div class="form-card-footer">
+              <button class="btn btn-secondary" onclick="hideCreateUserForm()">Cancel</button>
+              <button class="btn btn-primary" onclick="createUser()">Create User</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body no-padding">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Department</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- School Settings -->
+      <div class="form-card">
+        <div class="form-card-header">
+          <h2>School Information</h2>
+        </div>
+        <div class="form-card-body">
+          <div class="form-row-1">
+            <div class="form-group">
+              <label>School Name</label>
+              <input type="text" value="Greenfield High School">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" value="admin@greenfield.edu">
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" value="+1 234 567 8900">
+            </div>
+          </div>
+          <div class="form-row-1">
+            <div class="form-group">
+              <label>Address</label>
+              <textarea rows="3">123 Education Street, Learning City, LC 12345</textarea>
+            </div>
+          </div>
+        </div>
+        <div class="form-card-footer">
+          <button class="btn btn-secondary">Reset</button>
+          <button class="btn btn-primary" onclick="showMessage('Settings saved!')">Save Changes</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+function renderUsers() {
+  const tbody = document.getElementById('usersTableBody');
+  const search = (document.getElementById('searchUser')?.value || '').toLowerCase();
+  let users = getUsers();
+  
+  if (search) {
+    users = users.filter(u => 
+      u.name.toLowerCase().includes(search) || 
+      u.username.toLowerCase().includes(search) ||
+      u.email.toLowerCase().includes(search)
+    );
+  }
+  
+  tbody.innerHTML = users.map(u => `
+    <tr>
+      <td><strong>#${u.id.toString().padStart(3, '0')}</strong></td>
+      <td><strong>${u.name}</strong></td>
+      <td>${u.username}</td>
+      <td>${u.email}</td>
+      <td><span class="badge ${u.role === 'admin' ? 'badge-danger' : 'badge-primary'}">${u.role === 'admin' ? 'Admin' : 'Teacher'}</span></td>
+      <td>${u.department || '-'}</td>
+      <td>${new Date(u.created).toLocaleDateString()}</td>
+      <td>
+        <div class="action-btns">
+          <button class="btn-icon" onclick="editUser(${u.id})" title="Edit">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.3333 2.66668L13.3333 4.66668L5.33333 12.6667H3.33333V10.6667L11.3333 2.66668Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn-icon danger" onclick="deleteUser(${u.id})" title="Delete" ${u.username === 'admin' ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M5 3V2C5 1.72386 5.22386 1.5 5.5 1.5H10.5C10.7761 1.5 11 1.72386 11 2V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.5 7V11M9.5 7V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function showCreateUserForm() {
+  document.getElementById('createUserForm').style.display = 'block';
+  document.getElementById('createUserForm').scrollIntoView({ behavior: 'smooth' });
+}
+
+function hideCreateUserForm() {
+  document.getElementById('createUserForm').style.display = 'none';
+  clearCreateUserForm();
+}
+
+function clearCreateUserForm() {
+  ['newUserName', 'newUserEmail', 'newUserUsername', 'newUserPassword', 'newUserPhone'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('newUserRole').value = 'teacher';
+  document.getElementById('newUserDept').value = '';
+}
+
+function createUser() {
+  const name = document.getElementById('newUserName').value.trim();
+  const email = document.getElementById('newUserEmail').value.trim();
+  const username = document.getElementById('newUserUsername').value.trim();
+  const password = document.getElementById('newUserPassword').value;
+  const role = document.getElementById('newUserRole').value;
+  const department = document.getElementById('newUserDept').value;
+  const phone = document.getElementById('newUserPhone').value.trim();
+  
+  if (!name || !email || !username || !password) {
+    showMessage('Please fill all required fields', 'error');
+    return;
+  }
+  
+  if (password.length < 6) {
+    showMessage('Password must be at least 6 characters', 'error');
+    return;
+  }
+  
+  const users = getUsers();
+  if (users.find(u => u.username === username)) {
+    showMessage('Username already exists', 'error');
+    return;
+  }
+  
+  addUser({ name, email, username, password, role, department, phone });
+  showMessage('User created successfully!');
+  hideCreateUserForm();
+  renderUsers();
+}
+
+function editUser(id) {
+  const user = getUsers().find(u => u.id == id);
+  if (!user) return;
+  
+  const newName = prompt('Edit Name:', user.name);
+  if (newName === null) return;
+  if (!newName.trim()) { showMessage('Name cannot be empty', 'error'); return; }
+  
+  const newEmail = prompt('Edit Email:', user.email);
+  if (newEmail === null) return;
+  if (!newEmail.includes('@')) { showMessage('Invalid email', 'error'); return; }
+  
+  updateUser(id, { name: newName.trim(), email: newEmail.trim() });
+  showMessage('User updated successfully!');
+  renderUsers();
+}
+
+function deleteUser(id) {
+  const user = getUsers().find(u => u.id == id);
+  if (!user) return;
+  if (user.username === 'admin') { showMessage('Cannot delete admin user', 'error'); return; }
+  if (!confirm(`Delete user "${user.name}"? This cannot be undone.`)) return;
+  deleteUserFromDB(id);
+  showMessage('User deleted successfully');
+  renderUsers();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!isLoggedIn()) { window.location.href = 'index.html'; return; }
+  renderUsers();
+});
+</script>
+</body>
+</html>

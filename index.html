@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Management System - Login</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+            <rect width="60" height="60" rx="12" fill="url(#grad)"/>
+            <path d="M30 15L20 25H40L30 15Z" fill="white" opacity="0.9"/>
+            <rect x="20" y="25" width="20" height="4" fill="white" opacity="0.8"/>
+            <rect x="20" y="31" width="20" height="4" fill="white" opacity="0.7"/>
+            <rect x="20" y="37" width="20" height="4" fill="white" opacity="0.6"/>
+            <rect x="24" y="43" width="12" height="3" fill="white" opacity="0.9"/>
+            <defs>
+              <linearGradient id="grad" x1="0" y1="0" x2="60" y2="60">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1>Teacher Management System</h1>
+        <p>Sign in to your account</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 9C11.6569 9 13 7.65685 13 6C13 4.34315 11.6569 3 10 3C8.34315 3 7 4.34315 7 6C7 7.65685 8.34315 9 10 9Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M1 17C1 13.134 5.02944 10 10 10C14.9706 10 19 13.134 19 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="username" name="username" placeholder="Enter username" value="admin">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="8" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6 8V5C6 3.34315 7.34315 2 9 2H11C12.6569 2 14 3.34315 14 5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="10" cy="13" r="1.5" fill="currentColor"/>
+            </svg>
+            <input type="password" id="password" name="password" placeholder="Enter password" value="admin123">
+            <button type="button" class="toggle-password" onclick="togglePassword()">
+              <span id="toggleText">Show</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-wrapper">
+            <input type="checkbox" id="rememberMe">
+            <span class="checkmark"></span>
+            <span>Remember Me</span>
+          </label>
+          <a href="#" class="forgot-password">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <span>Sign In</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M7 10H13M13 10L10 7M13 10L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <p class="login-hint">Demo: admin / admin123 · teacher / teacher123</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="loginMessage" class="login-message"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
+        <h1>Student Management System</h1>
+        <p>Sign in to your account</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 9C11.6569 9 13 7.65685 13 6C13 4.34315 11.6569 3 10 3C8.34315 3 7 4.34315 7 6C7 7.65685 8.34315 9 10 9Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M1 17C1 13.134 5.02944 10 10 10C14.9706 10 19 13.134 19 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="username" name="username" placeholder="Enter username" value="admin">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="8" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6 8V5C6 3.34315 7.34315 2 9 2H11C12.6569 2 14 3.34315 14 5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="10" cy="13" r="1.5" fill="currentColor"/>
+            </svg>
+            <input type="password" id="password" name="password" placeholder="Enter password" value="admin123">
+            <button type="button" class="toggle-password" onclick="togglePassword()">
+              <span id="toggleText">Show</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-wrapper">
+            <input type="checkbox" id="rememberMe">
+            <span class="checkmark"></span>
+            <span>Remember Me</span>
+          </label>
+          <a href="#" class="forgot-password">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-login">
+          <span>Sign In</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M7 10H13M13 10L10 7M13 10L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <p class="login-hint">Demo accounts: admin / admin123 or teacher / teacher123</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="loginMessage" class="login-message"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

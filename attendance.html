@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance - Teacher Management System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-icon">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="8" fill="white" fill-opacity="0.2"/>
+          <path d="M20 8L12 16H28L20 8Z" fill="white"/>
+          <rect x="12" y="16" width="16" height="3" rx="1.5" fill="white" fill-opacity="0.9"/>
+          <rect x="12" y="21" width="16" height="2.5" rx="1.25" fill="white" fill-opacity="0.8"/>
+          <rect x="12" y="25.5" width="16" height="2.5" rx="1.25" fill="white" fill-opacity="0.7"/>
+          <rect x="16" y="30" width="8" height="2.5" rx="1.25" fill="white"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="logo-text">Teacher Management</div>
+        <div class="logo-sub">System</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10L9 16L17 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Dashboard</a>
+      <a href="teachers.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 8H14M6 11H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="6" y="14" width="8" height="2.5" rx="1.25" stroke="currentColor" stroke-width="1.5"/></svg> Teachers</a>
+      <a href="class.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 8H18M6 4V2M14 4V2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Classes</a>
+      <a href="attendance.html" class="active"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6V10L12.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Attendance</a>
+      <a href="reports.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M12 12H15V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Reports</a>
+      <a href="settings.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6V4.5M10 14V16M6 10H4.5M14 10H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="7.5" y="7.5" width="5" height="5" rx="2.5" stroke="currentColor" stroke-width="1.5"/></svg> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <div class="user-name">Admin User</div>
+          <div class="user-role">Administrator</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7.5 15H3.75C3.33579 15 3 14.6642 3 14.25V3.75C3 3.33579 3.33579 3 3.75 3H7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11.25 12.75L15 9L11.25 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" onclick="toggleSidebar()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1>Attendance Management</h1>
+          <p>Track and manage teacher attendance</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <input type="date" id="attendanceDate" value="" style="padding:0.625rem 1rem;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.9rem;background:var(--surface);">
+        <button class="btn btn-primary" onclick="markAttendance()">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3V15M3 9H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Mark Attendance
+        </button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      
+      <div class="cards-grid">
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon green">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18C14.4183 18 18 14.4183 18 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 2C8.067 2 6.5 3.567 6.5 5.5C6.5 7.433 8.067 9 10 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M18 10C18 14.4183 18 15.4183 18 15C17.134 14.134 16 13 16 12C16 11 17.134 9.866 18 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+          </div>
+          <div class="stat-value">94.8%</div>
+          <div class="stat-label">Monthly Attendance Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon blue">
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="16" cy="4" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 10C4 6.686 6.686 4 10 4C13.314 4 16 6.686 16 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16 14C16 17.314 13.314 20 10 20C6.686 20 4 17.314 4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div class="stat-value">22</div>
+          <div class="stat-label">Teachers Present Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon orange">
+              <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="8" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 8V5C6 3.34315 7.34315 2 9 2H11C12.6569 2 14 3.34315 14 5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div class="stat-value">2</div>
+          <div class="stat-label">Absent Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon cyan">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M3 7V13H7V7H3Z" stroke="currentColor" stroke-width="1.5"/><path d="M10 5V12C10 13.1046 10.8954 14 12 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16 10V13H17C18.1046 13 19 12.1046 19 11V10C19 8.89543 18.1046 8 17 8H16V5C16 3.89543 15.1046 3 14 3H13C11.8954 3 11 3.89543 11 5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div class="stat-value">8.2%</div>
+          <div class="stat-label">Absence Rate</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M9 5V9L12 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Attendance Overview - <span id="todayDate"></span>
+          </div>
+        </div>
+        <div class="card-body no-padding">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Teacher Name</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Arrival Time</th>
+                <th>Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:0.75rem;"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.75rem;">JD</div><strong>John Doe</strong></div></td>
+                <td>ICT</td>
+                <td><span class="badge badge-success">Present</span></td>
+                <td>08:25 AM</td>
+                <td>On Time</td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:0.75rem;"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.75rem;">JS</div><strong>Jane Smith</strong></div></td>
+                <td>Mathematics</td>
+                <td><span class="badge badge-success">Present</span></td>
+                <td>08:15 AM</td>
+                <td>Early</td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:0.75rem;"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#22c55e);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.75rem;">MJ</div><strong>Mike Johnson</strong></div></td>
+                <td>Science</td>
+                <td><span class="badge badge-danger">Absent</span></td>
+                <td>-</td>
+                <td>Sick Leave</td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:0.75rem;"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.75rem;">SC</div><strong>Sarah Connor</strong></div></td>
+                <td>English</td>
+                <td><span class="badge badge-warning">Late</span></td>
+                <td>09:05 AM</td>
+                <td>15 min late</td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:0.75rem;"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.75rem;">RB</div><strong>Robert Brown</strong></div></td>
+                <td>ICT</td>
+                <td><span class="badge badge-success">Present</span></td>
+                <td>08:30 AM</td>
+                <td>On Time</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 6H16M6 3V1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10 3V1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 9H9M11 9H14M6 12H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Weekly Attendance Chart (Demo)
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;align-items:flex-end;justify-content:space-around;height:180px;padding:0 1rem;">
+            <div style="text-align:center;"><div style="width:40px;height:120px;background:linear-gradient(to top,#2563eb,#7c3aed);border-radius:6px 6px 0 0;"></div><div style="font-size:0.75rem;color:var(--text-light);margin-top:0.5rem;">Mon</div></div>
+            <div style="text-align:center;"><div style="width:40px;height:140px;background:linear-gradient(to top,#2563eb,#7c3aed);border-radius:6px 6px 0 0;"></div><div style="font-size:0.75rem;color:var(--text-light);margin-top:0.5rem;">Tue</div></div>
+            <div style="text-align:center;"><div style="width:40px;height:90px;background:linear-gradient(to top,#2563eb,#7c3aed);border-radius:6px 6px 0 0;"></div><div style="font-size:0.75rem;color:var(--text-light);margin-top:0.5rem;">Wed</div></div>
+            <div style="text-align:center;"><div style="width:40px;height:150px;background:linear-gradient(to top,#2563eb,#7c3aed);border-radius:6px 6px 0 0;"></div><div style="font-size:0.75rem;color:var(--text-light);margin-top:0.5rem;">Thu</div></div>
+            <div style="text-align:center;"><div style="width:40px;height:100px;background:linear-gradient(to top,#2563eb,#7c3aed);border-radius:6px 6px 0 0;"></div><div style="font-size:0.75rem;color:var(--text-light);margin-top:0.5rem;">Fri</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!isLoggedIn()) { window.location.href = 'index.html'; return; }
+  document.getElementById('attendanceDate').valueAsDate = new Date();
+  document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+});
+
+function markAttendance() {
+  alert('Mark attendance for: ' + document.getElementById('attendanceDate').value);
+}
+
+function saveAttendance() {
+  alert('Attendance saved for: ' + document.getElementById('attendanceDate').value);
+}
+</script>
+</body>
+</html>
